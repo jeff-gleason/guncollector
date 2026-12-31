@@ -1,0 +1,82 @@
+@import "tailwindcss";
+
+:root {
+  color-scheme: light dark;
+  --bg: #f1f3f3;
+  --surface: #ffffff;
+  --ink: #1a1f22;
+  --muted: #59636a;
+  --line: #d5dadc;
+  --accent: #8a4720;
+  --accent-ink: #ffffff;
+  --danger: #b3261e;
+  --good: #0a6b2d;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #111516;
+    --surface: #1a2022;
+    --ink: #eceff0;
+    --muted: #9ba6ab;
+    --line: #323b3f;
+    --accent: #d98d57;
+    --accent-ink: #1a120c;
+    --danger: #ff8a80;
+    --good: #6fce8d;
+  }
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-accent: var(--accent);
+  --color-accent-ink: var(--accent-ink);
+  --color-danger: var(--danger);
+  --color-good: var(--good);
+  --font-sans: var(--font-barlow);
+  --font-display: var(--font-barlow-condensed);
+}
+
+@layer base {
+  body {
+    background: var(--bg);
+    color: var(--ink);
+  }
+  h1,
+  h2 {
+    font-family: var(--font-display);
+    font-weight: 600;
+    line-height: 1.1;
+    text-wrap: balance;
+  }
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+  button:not(:disabled),
+  summary {
+    cursor: pointer;
+  }
+}
+
+@layer components {
+  .btn {
+    @apply inline-flex min-h-11 items-center justify-center rounded-md border border-line bg-surface px-4 font-medium hover:border-muted disabled:opacity-60;
+  }
+  .btn-primary {
+    @apply border-transparent bg-accent text-accent-ink hover:border-transparent hover:opacity-90;
+  }
+  .btn-danger {
+    @apply border-danger text-danger;
+  }
+  .field {
+    @apply min-h-11 w-full rounded-md border border-line bg-surface px-3 py-2 text-base text-ink;
+  }
+  .link {
+    @apply text-accent underline underline-offset-4;
+  }
+}
